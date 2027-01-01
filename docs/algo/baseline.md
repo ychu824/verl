@@ -1,6 +1,6 @@
 # Algorithm Baselines
 
-Last updated: 06/18/2025.
+Last updated: 12/31/2026.
 
 ## Math related datasets
 
@@ -23,6 +23,8 @@ Refer to the table below to reproduce RL training from different pre-trained che
 | NVIDIA GPU | Qwen/Qwen2.5-0.5B-Instruct       | PPO             | 56.7         | [command and log](https://github.com/eric-haibin-lin/verl-data/blob/experiments/gsm8k/Qwen2.5-0.5B-bsz256_2-prompt1024-resp512-0.567.log)                                                                                     |
 | NVIDIA GPU | Qwen/Qwen2.5-0.5B-Instruct       | PRIME           | 58.7         | [script](https://github.com/verl-project/verl-recipe/blob/main//prime/run_prime_qwen.sh), [wandb](https://api.wandb.ai/links/zefan-wang-thu-tsinghua-university/rxd1btvb)                                                     |
 | NVIDIA GPU | Qwen/Qwen2.5-0.5B-Instruct       | GRPO-LoRA       | 54.3         | [command and logs](https://github.com/eric-haibin-lin/verl-data/blob/experiments/gsm8k/Qwen2.5-0.5B-bsz64_2-prompt512-resp1024-lorarank32-score0.543.log)                                                                     |
+| NVIDIA GPU | Qwen/Qwen3-0.6B                  | GRPO (vLLM)     | 75.9 [3]     | TODO: link to command and logs                                                                                                                                                                                                |
+| NVIDIA GPU | Qwen/Qwen3-0.6B                  | GRPO (SGLang)   | 76.0 [3]     | TODO: link to command and logs                                                                                                                                                                                                |
 | NVIDIA GPU | Qwen/Qwen2.5-1.5B-Instruct       | GRPO-LoRA       | 77.9         | [command and logs](https://github.com/eric-haibin-lin/verl-data/blob/experiments/gsm8k/Qwen2.5-1.5B-bsz64_2-prompt512-resp1024-lorarank32-score0.779.log)                                                                     |
 | NVIDIA GPU | Qwen/Qwen2.5-3B-Instruct         | GRPO-LoRA       | 86.1         | [command and logs](https://github.com/eric-haibin-lin/verl-data/blob/experiments/gsm8k/Qwen2.5-3B-bsz64_2-prompt512-resp1024-lorarank32-score0.861.log)                                                                       |
 | NVIDIA GPU | deepseek-ai/deepseek-llm-7b-chat | PPO (Megatron)  | 69.5 [1]     | [log](https://github.com/eric-haibin-lin/verl-data/blob/experiments/gsm8k/deepseek-llm-7b-chat-megatron-bsz256_4-prompt512-resp512-0.695.log), [wandb](https://wandb.ai/verl-team/verl_megatron_gsm8k_examples/runs/10fetyr3) |
@@ -71,3 +73,5 @@ Below is the result on leetcode if not specified otherwise.
 [1] During evaluation, we have only extracted answers following the format `"####"`. A more flexible answer extraction, longer response length, and better prompt engineering may lead to a higher score.
 
 [2] The default value of `actor_rollout_ref.actor.entropy_coeff` is set to `0.0` since verl 0.3.x on 2025-05-30, which is different from previous versions.
+
+[3] Mean of three seeds after three epochs (87 steps) on one NVIDIA RTX PRO 4500 (32 GB) with thinking disabled, at verl `5444681a` with vLLM 0.35.0 or SGLang 1.0.0. The sample standard deviation is 0.5 for vLLM and 0.9 for SGLang. As in [1], only answers in the `"####"` format count. Before training, the scores are 10.5 and 10.9, largely because the model does not follow that format: with the `flexible` method of verl's GSM8k scorer, accuracy goes from 51.1 to 76.0 for vLLM and from 50.8 to 75.9 for SGLang. These runs train all parameters, so they are not directly comparable with the GRPO-LoRA rows.
